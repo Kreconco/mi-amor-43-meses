@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mi Amor 💖</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:radial-gradient(circle,#4d0000,#000000);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+.seccion{display:none;padding:20px;}
+#inicio{display:block;height:100vh;position:relative;overflow:hidden;}
+
+.titulo{
+position:absolute;
+top:35%;
+width:100%;
+font-size:30px;
+text-shadow:0 0 15px red;
+animation:flotar 4s infinite;
+}
+@keyframes flotar{
+0%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+100%{transform:translateY(0);}
+}
+
+button{
+padding:14px 22px;
+border-radius:30px;
+background:#ff1a1a;
+border:none;
+color:white;
+margin:10px;
+cursor:pointer;
+}
+
+/* 🌧️ lluvia imágenes inicio */
+.foto-lluvia{
+position:absolute;
+top:-120px;
+width:90px;
+border-radius:15px;
+animation:caer linear;
+}
+
+/* 💖 lluvia corazones y frases */
+.elemento{
+position:fixed;
+top:-10px;
+pointer-events:none;
+animation:caer linear;
+}
+
+@keyframes caer{
+0%{transform:translateY(-10vh);opacity:0;}
+10%{opacity:1;}
+100%{transform:translateY(100vh);opacity:0;}
+}
+
+/* carrusel */
+.carrusel{
+height:500px;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+.carrusel img{
+position:absolute;
+width:90%;
+height:100%;
+object-fit:contain;
+opacity:0;
+transition:1s;
+}
+.carrusel img.activa{opacity:1;}
+
+#mensajeFinal{
+position:fixed;
+top:45%;
+width:100%;
+font-size:24px;
+text-shadow:0 0 20px red;
+z-index:1000;
+}
+
+#mensajeCarta{
+font-size:20px;
+margin:20px;
+color:#ffb3b3;
+}
+
+#textoCarta{
+white-space:pre-line;
+font-size:18px;
+line-height:1.5;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INICIO -->
+<div id="inicio" class="seccion">
+<div class="titulo">
+💖 Feliz 43 Meses Mi Amor 💖<br>
+<button onclick="ir('main')">Entrar 💌</button>
+</div>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="seccion">
+<h2 id="contador"></h2>
+
+<div class="carrusel">
+<img src="Foto1.jpeg">
+<img src="Foto2.jpeg">
+<img src="Foto3.jpeg">
+<img src="Foto4.jpeg">
+</div>
+
+<p>
+Eres mi amor y mi princesa hermosa 💖<br><br>
+Quiero darte lo mejor de mi vida mi amor 💕
+</p>
+
+<button onclick="ir('opcion1')">💌 Nuestra historia</button>
+<button onclick="ir('opcion2')">💖 Lo que siento</button>
+<button onclick="ir('opcion3')">😍 Nuestro futuro</button>
+<button onclick="irCarta()">💌 Carta</button>
+
+<button onclick="ir('pregunta')">❤️ Una pregunta</button>
+</div>
+
+<!-- OPCIONES -->
+<div id="opcion1" class="seccion">
+<h2>💌 Nuestra historia</h2>
+<p>Desde que te vi en esa pulpería… algo en mí cambió 💖</p>
+<button onclick="ir('main')">⬅ Volver</button>
+</div>
+
+<div id="opcion2" class="seccion">
+<h2>💖 Lo que siento</h2>
+<p>Quiero darte lo mejor de mi vida mi amor 💕</p>
+<button onclick="ir('main')">⬅ Volver</button>
+</div>
+
+<div id="opcion3" class="seccion">
+<h2>😍 Nuestro futuro</h2>
+<p>Siempre contigo mi princesa hermosa 💖</p>
+<button onclick="ir('main')">⬅ Volver</button>
+</div>
+
+<!-- CARTA -->
+<div id="carta" class="seccion">
+<h2>💌 Carta para ti</h2>
+<p id="mensajeCarta"></p>
+<p id="textoCarta"></p>
+<button onclick="ir('main')">⬅ Volver</button>
+</div>
+
+<!-- PREGUNTA -->
+<div id="pregunta" class="seccion">
+<h2>¿Quieres seguir siendo el amor de mi vida? 😍</h2>
+<button id="si">SI 💖</button>
+<button id="no">NO 😅</button>
+</div>
+
+<script>
+
+// navegación
+function ir(id){
+document.querySelectorAll('.seccion').forEach(s=>s.style.display='none');
+document.getElementById(id).style.display='block';
+}
+
+// 🌧️ lluvia imágenes inicio
+const fotos=["Foto1.jpeg","Foto2.jpeg","Foto3.jpeg","Foto4.jpeg"];
+setInterval(()=>{
+let img=document.createElement("img");
+img.src=fotos[Math.floor(Math.random()*fotos.length)];
+img.className="foto-lluvia";
+img.style.left=Math.random()*100+"vw";
+img.style.animationDuration=(Math.random()*3+4)+"s";
+document.getElementById("inicio").appendChild(img);
+setTimeout(()=>img.remove(),6000);
+},300);
+
+// 💖 lluvia global (CORAZONES + FRASES)
+const frases=[
+"Eres mi amor 💖",
+"Mi princesa hermosa 😻",
+"Te amo infinitamente ❤️",
+"Siempre contigo 💕",
+"Mi vida eres tú 🥺"
+];
+
+setInterval(()=>{
+let e=document.createElement("div");
+
+e.className="elemento";
+e.innerHTML=Math.random()<0.5?"💖":frases[Math.floor(Math.random()*frases.length)];
+
+e.style.left=Math.random()*100+"vw";
+e.style.fontSize=(Math.random()*10+18)+"px";
+e.style.animationDuration=(Math.random()*4+4)+"s";
+
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),8000);
+
+},400);
+
+// contador
+setInterval(()=>{
+let d=new Date()-new Date("2022-09-11");
+let dias=Math.floor(d/1000/60/60/24);
+document.getElementById("contador").innerHTML=dias+" días juntos 💖";
+},1000);
+
+// carrusel
+let imgs=document.querySelectorAll('.carrusel img');
+let i=0;
+imgs[i].classList.add('activa');
+setInterval(()=>{
+imgs[i].classList.remove('activa');
+i=(i+1)%imgs.length;
+imgs[i].classList.add('activa');
+},3000);
+
+// 💌 carta
+function irCarta(){
+ir('carta');
+
+let msg=document.getElementById("mensajeCarta");
+let texto=document.getElementById("textoCarta");
+
+msg.innerHTML="💖 Léelo mi amor, desde lo más profundo de mi corazón 💖";
+texto.innerHTML="";
+
+const carta=`
+Mi amor primeramente feliz 43 mesesotes mi amor ❤️🥺
+estos meses que cada día me encanta celebrarlos mi amor 😻🐽
+no te imaginas la gran felicidad que me da al saber que cumplimos un mes más ❤️
+`;
+
+setTimeout(()=>escribirCarta(carta),2000);
+}
+
+function escribirCarta(texto){
+let i=0;
+let cont=document.getElementById("textoCarta");
+
+function escribir(){
+if(i<texto.length){
+cont.innerHTML+=texto.charAt(i);
+i++;
+setTimeout(escribir,40);
+}
+}
+escribir();
+}
+
+// 💀 corazón final
+const si=document.getElementById("si");
+
+si.addEventListener("click",()=>{
+
+let canvas=document.createElement("canvas");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+canvas.style.position="fixed";
+canvas.style.zIndex=999;
+document.body.appendChild(canvas);
+
+let ctx=canvas.getContext("2d");
+let p=[]; let run=true;
+
+function heart(t){
+return{
+x:16*Math.pow(Math.sin(t),3),
+y:-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))
+};
+}
+
+for(let i=0;i<200;i++){
+let t=Math.random()*Math.PI*2;
+let pos=heart(t);
+
+p.push({
+x:canvas.width/2,
+y:canvas.height/2,
+tx:canvas.width/2+pos.x*10,
+ty:canvas.height/2+pos.y*10
+});
+}
+
+function anim(){
+if(!run) return;
+
+ctx.fillStyle="rgba(0,0,0,0.2)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+p.forEach(pt=>{
+pt.x+=(pt.tx-pt.x)*0.05;
+pt.y+=(pt.ty-pt.y)*0.05;
+
+ctx.beginPath();
+ctx.arc(pt.x,pt.y,2,0,Math.PI*2);
+ctx.fillStyle="gold";
+ctx.fill();
+});
+
+requestAnimationFrame(anim);
+}
+
+anim();
+
+setTimeout(()=>{
+let msg=document.createElement("div");
+msg.id="mensajeFinal";
+msg.innerHTML="💖 Mi princesa hermosa, te amoooo infinitamente 💖<br>Feliz 43 mesesotes mi amor 😭💖";
+document.body.appendChild(msg);
+},2000);
+
+setTimeout(()=>run=false,4000);
+
+setTimeout(()=>{
+canvas.remove();
+document.getElementById("mensajeFinal")?.remove();
+ir("main");
+},6000);
+
+});
+
+// troll
+const no=document.getElementById("no");
+no.addEventListener("click",()=>{
+let s=parseFloat(window.getComputedStyle(si).fontSize);
+si.style.fontSize=(s+10)+"px";
+});
+</script>
+
+</body>
+</html>
